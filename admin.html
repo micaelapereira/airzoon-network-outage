@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/airzoon-pin-mark.png">
+<title>airZoon · Admin dashboard · Last outage block</title>
+<link rel="stylesheet" href="shared/dashboard.css">
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Preview controls</strong> <button type="button" id="preview-bar-hide">Hide</button><span>not part of the design, review only</span>
+  <a class="button-link" href="index.html">All pages</a>
+  <a class="button-link" href="client.html">Client dashboard →</a>
+  <div class="spacer"></div>
+  <div class="group" role="group" aria-label="View" data-group="view">
+    <span class="group-label">View:</span>
+    <button type="button" data-value="screen" aria-pressed="true">Dashboard</button>
+    <button type="button" data-value="all" aria-pressed="false">All states</button>
+  </div>
+  <div class="group" role="group" aria-label="State" data-group="state">
+    <span class="group-label">State:</span>
+  </div>
+  <div class="group" role="group" aria-label="Language" data-group="lang">
+    <span class="group-label">Language:</span>
+    <button type="button" data-value="en" aria-pressed="true">EN</button>
+    <button type="button" data-value="es" aria-pressed="false">ES</button>
+    <button type="button" data-value="fr" aria-pressed="false">FR</button>
+    <button type="button" data-value="de" aria-pressed="false">DE</button>
+  </div>
+  <div class="group" role="group" aria-label="Highlight new parts" data-group="highlight">
+    <span class="group-label">Highlight new:</span>
+    <button type="button" data-value="on" aria-pressed="true">On</button>
+    <button type="button" data-value="off" aria-pressed="false">Off</button>
+  </div>
+</div>
+
+<main class="stage" id="screen-view">
+      <div class="screen" id="admin-screen">
+        <div class="topbar">
+          <div class="title-row"><span class="icon-btn"></span><h3>Operations</h3></div>
+          <div class="top-actions"><button type="button" id="preview-bar-show" class="preview-bar-reveal" hidden aria-label="Show preview controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span class="btn">⇄ View as</span><span class="btn chev" id="ui-lang">🌐 ENGLISH</span><span class="avatar">SA</span></div>
+        </div>
+        <div class="topbar" style="margin-top:14px">
+          <div class="sub">48 active networks</div>
+          <div class="filters"><span class="btn lg chev">📅 Dec 5 – Dec 11, 2026</span><span class="btn lg chev" style="min-width:250px;justify-content:space-between">cafe-brisa-centro</span><span class="btn lg">⤓ Export CSV</span></div>
+        </div>
+        <div class="tz">Time zone: America/Santo_Domingo</div>
+
+        <div class="card kpis" id="admin-kpis"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="map" id="admin-map"></div>
+            <div class="legend"><span><i style="background:var(--green)"></i>Online</span><span><i style="background:var(--yellow)"></i>Degraded</span><span><i style="background:var(--red)"></i>Offline</span><span><i style="border:1.5px dashed var(--muted)"></i>No data</span></div>
+            <div class="map-foot" id="admin-mapfoot"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-head">
+              <h4>Needs attention <span class="count" id="admin-count">0</span></h4>
+              <div class="tabs"><span class="chip">Test networks</span><a href="#">Network status</a><a href="#">All incidents</a></div>
+            </div>
+            <div class="panel-body">
+              <div class="new" id="admin-block-wrap"><span class="new-tag">NEW · Last outage</span><div id="admin-block"></div></div>
+              <div style="margin-top:22px">
+                <div class="chart-title">Access points over time: cafe-brisa-centro</div>
+                <div class="chart-sub">Hourly, for the selected period. Shaded areas are incidents.</div>
+                <div id="admin-apchart"></div>
+              </div>
+            </div>
+            <div class="panel-foot">› <span id="admin-resolved">0 incidents resolved in the selected period</span><small>Dec 5 – Dec 11</small></div>
+          </div>
+        </div>
+
+        <div class="card section-card">
+          <div class="sc-head"><h4>Network traffic</h4><div class="chips"><span>Splash page views</span><span>Logins</span><span>Ad slots shown</span><span>Peak concurrent users</span><span>Peak hours (≥80% of peak)</span><span>Total data</span></div></div>
+          <div class="stats6">
+            <div><div class="lbl">Splash page views</div><div class="val">412</div></div>
+            <div><div class="lbl">Logins</div><div class="val">268</div></div>
+            <div><div class="lbl">Ad slots shown</div><div class="val">824</div></div>
+            <div><div class="lbl">Peak concurrent users</div><div class="val">19</div></div>
+            <div><div class="lbl">Peak hours (≥80% of peak)</div><div class="val">4</div></div>
+            <div><div class="lbl">Total data</div><div class="val">9.4 <small style="font-size:14px;color:var(--muted)">GB</small></div></div>
+          </div>
+          <div style="padding:14px 18px 6px" id="admin-traffic"></div>
+          <div style="padding:0 18px 14px;font-size:12.5px;color:var(--muted)">Lines: Active users, Bytes down/up and Bytes total. Data granularity: hourly.</div>
+        </div>
+
+        <div class="two-cards">
+          <div class="card masked" aria-hidden="true">
+            <span class="masked-label">Existing section · not part of this design</span>
+            <div class="masked-body">
+              <div class="sc-head"><h4>Other panel section</h4><span style="font-size:13px;color:var(--muted)">Lorem ipsum 0.0.0</span></div>
+              <div class="row-list">
+                <div class="r"><div class="r-top"><b>Item one</b><span class="bar"></span><span>0 of 0</span></div><div class="r-bot"><span class="pill-out">● Label</span><span class="btn">Button</span></div></div>
+                <div class="r"><div class="r-top"><b>Item two</b><span class="bar"></span><span>0 of 0</span></div><div class="r-bot"><span class="pill-out">● Label</span><span class="btn">Button</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card masked" aria-hidden="true">
+            <span class="masked-label">Existing section · not part of this design</span>
+            <div class="masked-body">
+              <div class="sc-head"><h4>Other panel section</h4><span style="color:var(--link);font-size:14px;font-weight:500">Link</span></div>
+              <div class="mini3">
+                <div><div class="lbl">Metric one</div><div class="val">00</div></div>
+                <div><div class="lbl">Metric two</div><div class="val">00</div></div>
+                <div><div class="lbl">Metric three</div><div class="val">00</div></div>
+              </div>
+              <div style="padding:12px 18px 16px" id="admin-bars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+</main>
+
+<section class="all-states" id="states-view" hidden>
+  <h3>Last outage block, all states</h3>
+  <p>The block always shows the current state of the network next to the most recent outage. Only one outage is shown: older ones are in “All incidents”.</p>
+  <div class="states-grid" id="states-grid"></div>
+</section>
+
+<script src="shared/dashboard.js"></script>
+<script>wirePreviewBar('admin');</script>
+</body>
+</html>

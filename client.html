@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/airzoon-pin-mark.png">
+<title>airZoon · Client dashboard · Last interruption line</title>
+<link rel="stylesheet" href="shared/dashboard.css">
+</head>
+<body>
+
+<div class="preview-bar">
+  <strong>Preview controls</strong> <button type="button" id="preview-bar-hide">Hide</button><span>not part of the design, review only</span>
+  <a class="button-link" href="index.html">All pages</a>
+  <a class="button-link" href="admin.html">Admin dashboard →</a>
+  <div class="spacer"></div>
+  <div class="group" role="group" aria-label="View" data-group="view">
+    <span class="group-label">View:</span>
+    <button type="button" data-value="screen" aria-pressed="true">Dashboard</button>
+    <button type="button" data-value="all" aria-pressed="false">All states</button>
+  </div>
+  <div class="group" role="group" aria-label="State" data-group="state">
+    <span class="group-label">State:</span>
+  </div>
+  <div class="group" role="group" aria-label="Language" data-group="lang">
+    <span class="group-label">Language:</span>
+    <button type="button" data-value="en" aria-pressed="true">EN</button>
+    <button type="button" data-value="es" aria-pressed="false">ES</button>
+    <button type="button" data-value="fr" aria-pressed="false">FR</button>
+    <button type="button" data-value="de" aria-pressed="false">DE</button>
+  </div>
+  <div class="group" role="group" aria-label="Highlight new parts" data-group="highlight">
+    <span class="group-label">Highlight new:</span>
+    <button type="button" data-value="on" aria-pressed="true">On</button>
+    <button type="button" data-value="off" aria-pressed="false">Off</button>
+  </div>
+</div>
+
+<main class="stage" id="screen-view">
+      <div class="screen" id="client-screen">
+        <div class="topbar">
+          <div class="title-row"><span class="icon-btn"></span><h3>Café Brisa</h3></div>
+          <div class="top-actions"><button type="button" id="preview-bar-show" class="preview-bar-reveal" hidden aria-label="Show preview controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span class="btn chev" id="ui-lang">🌐 ENGLISH</span><span class="avatar">CB</span></div>
+        </div>
+        <div class="c-sub">Your results for Dec 5 – Dec 11, 2026 · Café Brisa</div>
+        <div class="period"><span>Today</span><span class="on">Last 7 days</span><span>This month</span><span>This year</span><span>📅 Custom</span></div>
+        <div class="c-note">Numbers and chart follow the period.</div>
+        <div class="tz">Time zone: America/Santo_Domingo</div>
+
+        <div class="c-h"><b>Your results</b><span>What airZoon has brought you.</span></div>
+        <div class="card c3">
+          <div class="cbox"><div class="lbl">Total contacts ⓘ</div><div class="val">1,284</div><div class="hint">Everyone who shared their details, since the start.</div><a href="#">See contacts</a></div>
+          <div class="cbox"><div class="lbl">New contacts ⓘ</div><div class="val">57</div><div class="hint">Joined in this period.</div></div>
+          <div class="cbox"><div class="lbl">Emails collected ⓘ</div><div class="val">49</div><div class="hint">Email addresses collected in this period.</div></div>
+        </div>
+
+        <div class="c-h"><b>Activity</b><span>What happened on your page.</span></div>
+        <div class="card c4">
+          <div class="cbox"><div class="lbl">Page views</div><div class="val">412</div><div class="hint">Times your page was shown to guests.</div></div>
+          <div class="cbox"><div class="lbl">Sign-ins</div><div class="val">268</div><div class="hint">Times guests signed in on your page.</div></div>
+          <div class="cbox"><div class="lbl">Most at once</div><div class="val">19</div><div class="hint">Guests connected at the same time.</div></div>
+          <div class="cbox"><div class="lbl">Ad spaces shown</div><div class="val">824</div><div class="hint">Times the ad spaces on your page were shown.</div></div>
+        </div>
+        <div class="dl"><span class="btn lg">⤓ Download stats (CSV)</span>The numbers for this period and location. No personal data.</div>
+
+        <div class="cgrid">
+          <div class="card">
+            <div class="c-card-head"><h4>Visitors and internet use</h4></div>
+            <div style="padding:16px 20px" id="client-visitors"></div>
+            <div style="padding:12px 20px 18px;border-top:1px solid var(--border);font-size:14px;color:var(--muted)">Times are shown in Dominican Republic time (UTC−4).</div>
+          </div>
+          <div class="card">
+            <div class="c-card-head"><h4>Your locations</h4><a href="#">Open locations</a></div>
+            <div class="c-map" id="client-map"></div>
+            <div id="client-locations"></div>
+          </div>
+        </div>
+
+        <div class="c-bottom">
+          <div class="card">
+            <div class="c-card-head"><h4>Your splash page</h4><a href="#">All splash pages</a></div>
+            <div style="display:flex;gap:20px;padding:20px">
+              <div class="phone"><div class="hero"></div><h5>¡Bienvenidos a Café Brisa!</h5><p>Conéctate y recibe nuestras ofertas de la semana.</p></div>
+              <div><b style="font-size:16px">Café Brisa</b><br><span class="live">● Live</span><br><span class="btn">✎ Edit splash page</span><div style="margin-top:12px;font-size:15px;font-weight:500">↗ Open preview</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="c-card-head"><h4>Recent contacts</h4><a href="#">All 1,284 contacts</a></div>
+            <div class="contacts">
+              <div class="r"><b>Contact A</b><span>2 hours ago</span></div>
+              <div class="r"><b>Contact B</b><span>5 hours ago</span></div>
+              <div class="r"><b>Contact C</b><span>yesterday</span></div>
+              <div class="r"><b>Contact D</b><span>yesterday</span></div>
+              <div class="r"><b>Contact E</b><span>2 days ago</span></div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column">
+            <div class="c-card-head"><h4>Campaigns</h4></div>
+            <div style="padding:20px;flex:1"><div style="font-size:15px">Your balance</div><div style="font-size:30px;font-weight:700;margin:6px 0">120 <span style="font-size:15px;font-weight:400">messages</span></div><div style="font-size:14px;color:var(--muted)">Each message to one person uses 1.</div></div>
+            <div class="cta">➤ New campaign</div><div style="text-align:center;font-weight:500;padding:12px 0 18px">Buy credits</div>
+          </div>
+        </div>
+      </div>
+</main>
+
+<section class="all-states" id="states-view" hidden>
+  <h3>“Your locations” card, all states</h3>
+  <p>Proposal, to be confirmed. The new line sits under the location name. The existing status pill stays as it is today.</p>
+  <div class="states-grid" id="states-grid"></div>
+</section>
+
+<script src="shared/dashboard.js"></script>
+<script>wirePreviewBar('client');</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/airzoon-pin-mark.png">
+<title>airZoon · Last network outage</title>
+<style>
+  :root{
+    --color-primary: #E0401C;
+    --surface-0: #F4F4F5; --surface-2: #FFFFFF; --border: #E8E8EA;
+    --text-primary: #18181B; --text-secondary: #52525B; --text-muted: #A1A1AA;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0; background: var(--surface-0); color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .page-header{ display:flex; align-items:center; padding: 28px 40px 0; max-width: 720px; margin:0 auto; }
+  .brand-logo{ height:64px; width:auto; display:block; }
+  main{ max-width: 720px; margin: 0 auto; padding: 32px 24px 96px; }
+  h1{ font-size: clamp(24px, 3vw, 30px); font-weight:700; margin:0 0 10px; }
+  main > p{ font-size:14.5px; color: var(--text-secondary); line-height:1.6; margin:0 0 32px; }
+  .list{ display:flex; flex-direction:column; gap:12px; }
+  .item{
+    display:flex; flex-direction:column; gap:4px;
+    background: var(--surface-2); border:1px solid var(--border); border-radius:6px;
+    padding: 18px 20px; text-decoration:none;
+  }
+  .item:hover{ border-color: var(--color-primary); }
+  .item h2{ font-size:15.5px; font-weight:600; margin:0; color: var(--text-primary); }
+  .item p{ font-size:13px; color: var(--text-secondary); margin:0; }
+  .tag{ font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color: var(--text-muted); }
+  .foot{ font-size:12px; color: var(--text-muted); margin-top:28px; }
+</style>
+</head>
+<body>
+  <header class="page-header">
+    <img class="brand-logo" src="assets/airzoon-logo.png" alt="airZoon">
+  </header>
+  <main>
+    <h1>Last network outage</h1>
+    <p>When a client calls about an outage, the admin sees at a glance when it started, when it ended (or that it is still going) and how long it lasted, without changing the date range or reading the chart.</p>
+
+    <div class="list">
+      <a class="item" href="admin.html">
+        <span class="tag">Admin dashboard · super-admin</span>
+        <h2>Last outage block</h2>
+        <p>New block in the “Needs attention” panel. Current state of the network next to the last outage. 5 states.</p>
+      </a>
+      <a class="item" href="client.html">
+        <span class="tag">Client dashboard · proposal, to be confirmed</span>
+        <h2>Last interruption line</h2>
+        <p>One plain-language line per location in “Your locations”. 4 states.</p>
+      </a>
+    </div>
+    <p class="foot">Made-up network (Café Brisa), numbers and contacts. Visual style taken from the current dashboards.</p>
+  </main>
+</body>
+</html>
